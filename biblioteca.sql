@@ -36,3 +36,61 @@ CREATE TABLE Prestamos(
     REFERENCES Libros(id_libro)
 );
 GO
+
+
+
+
+/* AGREGAR*/
+
+CREATE PROCEDURE AgregarLibro
+    @titulo VARCHAR(100),
+    @autor VARCHAR(100),
+    @genero VARCHAR(50)
+AS
+BEGIN
+
+    INSERT INTO Libros(
+        titulo,
+        autor,
+        genero
+    )
+    VALUES(
+        @titulo,
+        @autor,
+        @genero
+    );
+
+END;
+GO
+
+/*  EDITAR */
+
+CREATE PROCEDURE EditarLibro
+    @id INT,
+    @titulo VARCHAR(100),
+    @autor VARCHAR(100),
+    @genero VARCHAR(50)
+AS
+BEGIN
+
+    UPDATE Libros
+    SET titulo = @titulo,
+        autor = @autor,
+        genero = @genero
+    WHERE id_libro = @id;
+
+END;
+GO
+
+/*  ELIMINAR */
+
+CREATE PROCEDURE EliminarLibro
+    @id INT
+AS
+BEGIN
+
+    DELETE FROM Libros
+    WHERE id_libro = @id;
+
+END;
+GO
