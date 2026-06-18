@@ -130,3 +130,41 @@ INNER JOIN Libros l
 INNER JOIN Estudiantes e
     ON p.id_estudiante = e.id_estudiante;
 GO
+
+/* TRIGGER*/
+
+CREATE TRIGGER ValidarPrestamo
+ON Prestamos
+INSTEAD OF INSERT
+AS
+BEGIN
+
+    IF EXISTS(
+        SELECT 1
+        FROM inserted i
+        INNER JOIN Libros l
+            ON i.id_libro = l.id_libro
+        WHERE l.disponible = 0
+    )
+    BEGIN
+        RAISERROR(
+            'El libro no esta disponible',
+            16,
+            1
+        );
+        RETURN;
+    END
+
+    INSERT INTO Prestamos(
+        id_estudiante,
+        id_libro,
+        fecha_prestamo
+    )
+    SELECT
+        id_estudiante,
+        id_libro,
+        fecha_prestamo
+    FROM inserted;
+
+END;
+GO
