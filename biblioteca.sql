@@ -168,3 +168,36 @@ BEGIN
 
 END;
 GO
+
+
+
+
+/* Registros*/
+
+USE BibliotecaDB;
+GO
+INSERT INTO Estudiantes(nombre, carrera)
+VALUES
+('Juan Perez', 'Ingenieria de Sistemas'),
+('Maria Lopez', 'Ingenieria Industrial'),
+('Carlos Ramirez', 'Ingenieria Electronica');
+
+USE BibliotecaDB;
+GO
+INSERT INTO Libros(titulo, autor, genero)
+VALUES
+('Clean Code', 'Robert Martin', 'Programacion'),
+('El Principito', 'Antoine de Saint-Exupery', 'Literatura'),
+('Cien Anos de Soledad', 'Gabriel Garcia Marquez', 'Novela');
+
+USE BibliotecaDB;
+GO
+INSERT INTO Prestamos(
+    id_estudiante,
+    id_libro,
+    fecha_prestamo
+)
+VALUES
+(1, 1, GETDATE()),
+(2, 2, GETDATE()),
+(3, 3, GETDATE());
