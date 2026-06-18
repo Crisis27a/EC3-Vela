@@ -1,2 +1,38 @@
 CREATE DATABASE BibliotecaDB;
 GO
+
+USE BibliotecaDB;
+GO
+
+
+CREATE TABLE Estudiantes(
+    id_estudiante INT IDENTITY(1,1) PRIMARY KEY,
+    nombre VARCHAR(100),
+    carrera VARCHAR(100)
+);
+GO
+
+CREATE TABLE Libros(
+    id_libro INT IDENTITY(1,1) PRIMARY KEY,
+    titulo VARCHAR(100),
+    autor VARCHAR(100),
+    genero VARCHAR(50),
+    disponible BIT DEFAULT 1
+);
+GO
+
+CREATE TABLE Prestamos(
+    id_prestamo INT IDENTITY(1,1) PRIMARY KEY,
+    id_estudiante INT,
+    id_libro INT,
+    fecha_prestamo DATE,
+
+    CONSTRAINT FK_Prestamos_Estudiantes
+    FOREIGN KEY(id_estudiante)
+    REFERENCES Estudiantes(id_estudiante),
+
+    CONSTRAINT FK_Prestamos_Libros
+    FOREIGN KEY(id_libro)
+    REFERENCES Libros(id_libro)
+);
+GO
