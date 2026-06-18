@@ -94,3 +94,39 @@ BEGIN
 
 END;
 GO
+
+
+
+/*FUNCION*/
+
+CREATE FUNCTION CantidadLibrosDisponibles()
+RETURNS INT
+AS
+BEGIN
+
+    DECLARE @total INT;
+
+    SELECT @total = COUNT(*)
+    FROM Libros
+    WHERE disponible = 1;
+
+    RETURN @total;
+
+END;
+GO
+
+/*  VISTA*/
+
+CREATE VIEW VistaBiblioteca
+AS
+SELECT
+    l.titulo,
+    l.autor,
+    e.nombre,
+    p.fecha_prestamo
+FROM Prestamos p
+INNER JOIN Libros l
+    ON p.id_libro = l.id_libro
+INNER JOIN Estudiantes e
+    ON p.id_estudiante = e.id_estudiante;
+GO
